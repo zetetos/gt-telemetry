@@ -11,7 +11,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/santhosh-tekuri/jsonschema/v5"
+	"github.com/santhosh-tekuri/jsonschema/v6"
 	gtcircuits "github.com/zetetos/gt-telemetry/v2/pkg/circuits"
 	gtmodels "github.com/zetetos/gt-telemetry/v2/pkg/models"
 )
@@ -182,9 +182,14 @@ func loadCircuitSchema(circuitsDir string) (*jsonschema.Schema, error) {
 
 	// Compile schema
 	compiler := jsonschema.NewCompiler()
-	compiler.Draft = jsonschema.Draft7
+	compiler.DefaultDraft(jsonschema.Draft7)
 
-	err = compiler.AddResource("schema.json", strings.NewReader(string(schemaData)))
+	schemaDoc, err := jsonschema.UnmarshalJSON(strings.NewReader(string(schemaData)))
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse schema file: %w", err)
+	}
+
+	err = compiler.AddResource("schema.json", schemaDoc)
 	if err != nil {
 		return nil, fmt.Errorf("failed to add schema resource: %w", err)
 	}

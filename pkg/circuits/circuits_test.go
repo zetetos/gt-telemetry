@@ -329,8 +329,8 @@ func (suite *CircuitsTestSuite) TestGetCircuitAtCoordinateWithNilInventoryReturn
 	testDB, err := circuits.NewDB(circuits.CircuitDBOptions{CacheDir: "/nonexistent"})
 	suite.Require().NoError(err)
 
-	// Act — look up a coordinate that obviously doesn't exist
-	_, found := testDB.GetCircuitAtCoordinate(models.Coordinate{X: 0, Y: 0, Z: 0}, models.CoordinateTypeCircuit)
+	// Act — look up a coordinate far outside every circuit (the origin is on real tracks)
+	_, found := testDB.GetCircuitAtCoordinate(models.Coordinate{X: 1e6, Y: 1e6, Z: 1e6}, models.CoordinateTypeCircuit)
 
 	// Assert
 	suite.False(found)
