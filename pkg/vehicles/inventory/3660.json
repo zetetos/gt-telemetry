@@ -1,0 +1,21 @@
+{
+  "carId": 3660,
+  "manufacturer": "Yangwang",
+  "model": "U9 Xtreme '26",
+  "year": 2026,
+  "openCockpit": false,
+  "carType": "street",
+  "category": "Gr.X",
+  "drivetrain": "4WD",
+  "aspiration": "EV",
+  "length": 4991,
+  "width": 2029,
+  "height": 1351,
+  "wheelbase": 2900,
+  "trackFront": 0,
+  "trackRear": 0,
+  "engineLayout": "",
+  "engineBankAngle": 0,
+  "engineCrankPlaneAngle": 0,
+  "lastModified": "2026-12-11T00:07:33Z"
+}

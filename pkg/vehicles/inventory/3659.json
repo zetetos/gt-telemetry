@@ -1,0 +1,21 @@
+{
+  "carId": 3659,
+  "manufacturer": "Toyota",
+  "model": "Prius Z Plug-in Hybrid '23",
+  "year": 2023,
+  "openCockpit": false,
+  "carType": "street",
+  "category": "Gr.N",
+  "drivetrain": "FF",
+  "aspiration": "NA",
+  "length": 4600,
+  "width": 1780,
+  "height": 1430,
+  "wheelbase": 2750,
+  "trackFront": 0,
+  "trackRear": 0,
+  "engineLayout": "I4",
+  "engineBankAngle": 0,
+  "engineCrankPlaneAngle": 180,
+  "lastModified": "2026-12-11T00:07:33Z"
+}
