@@ -161,26 +161,28 @@ func (c *Config) validate() error {
 	return nil
 }
 
-// nameToID converts a circuit name to an ID using Go Pascal case.
-func nameToID(name string) string {
-	words := strings.FieldsFunc(name, func(r rune) bool {
-		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
-	})
+// nameToFilename converts a circuit name to a lowercase snake case file name.
+// Spaces, hyphens and commas become word separators. Other symbols are removed.
+func nameToFilename(name string) string {
+	var words []string
 
-	var result strings.Builder
+	for _, field := range strings.FieldsFunc(name, func(r rune) bool {
+		return unicode.IsSpace(r) || r == '-' || r == ','
+	}) {
+		var word strings.Builder
 
-	for _, word := range words {
-		if len(word) > 0 {
-			runes := []rune(word)
-			result.WriteRune(unicode.ToUpper(runes[0]))
-
-			for i := 1; i < len(runes); i++ {
-				result.WriteRune(unicode.ToLower(runes[i]))
+		for _, r := range field {
+			if unicode.IsLetter(r) || unicode.IsDigit(r) {
+				word.WriteRune(unicode.ToLower(r))
 			}
+		}
+
+		if word.Len() > 0 {
+			words = append(words, word.String())
 		}
 	}
 
-	return result.String()
+	return strings.Join(words, "_")
 }
 
 // NewCircuitCapture creates a new circuit capture instance.
@@ -331,7 +333,7 @@ func (c *CircuitCapture) saveCircuitData(dropped int) error {
 		return fmt.Errorf("failed to create output directory %s: %w", c.config.OutputDir, err)
 	}
 
-	filename := path.Join(c.config.OutputDir, nameToID(c.circuitData.VariationName)+".json")
+	filename := path.Join(c.config.OutputDir, nameToFilename(c.circuitData.VariationName)+".json")
 
 	fileHandle, err := os.Create(filename)
 	if err != nil {
