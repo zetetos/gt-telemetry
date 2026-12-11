@@ -1,0 +1,21 @@
+{
+  "carId": 3448,
+  "manufacturer": "BMW",
+  "model": "2002 Turbo '74",
+  "year": 1974,
+  "openCockpit": false,
+  "carType": "street",
+  "category": "Gr.N",
+  "drivetrain": "FR",
+  "aspiration": "TC",
+  "length": 4220,
+  "width": 1620,
+  "height": 1410,
+  "wheelbase": 2500,
+  "trackFront": 1342,
+  "trackRear": 1342,
+  "engineLayout": "I4",
+  "engineBankAngle": 0,
+  "engineCrankPlaneAngle":180,
+  "lastModified": "2026-12-11T00:07:33Z"
+}

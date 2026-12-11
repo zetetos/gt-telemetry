@@ -1,0 +1,21 @@
+{
+  "carId": 3657,
+  "manufacturer": "HRC",
+  "model": "Prelude Gr.3",
+  "year": 0,
+  "openCockpit": false,
+  "carType": "race",
+  "category": "Gr.3",
+  "drivetrain": "FR",
+  "aspiration": "NA",
+  "length": 4675,
+  "width": 2085,
+  "height": 1220,
+  "wheelbase": 0,
+  "trackFront": 0,
+  "trackRear": 0,
+  "engineLayout": "V8",
+  "engineBankAngle": 90,
+  "engineCrankPlaneAngle": 180,
+  "lastModified": "2026-12-11T00:07:33Z"
+}

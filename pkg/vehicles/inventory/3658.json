@@ -1,0 +1,21 @@
+{
+  "carId": 3658,
+  "manufacturer": "Toyota",
+  "model": "GR86 Drift Car '24",
+  "year": 2024,
+  "openCockpit": false,
+  "carType": "race",
+  "category": "Gr.X",
+  "drivetrain": "FR",
+  "aspiration": "TC",
+  "length": 4360,
+  "width": 1960,
+  "height": 1240,
+  "wheelbase": 0,
+  "trackFront": 0,
+  "trackRear": 0,
+  "engineLayout": "I6",
+  "engineBankAngle": 0,
+  "engineCrankPlaneAngle": 120,
+  "lastModified": "2026-12-11T00:07:33Z"
+}
